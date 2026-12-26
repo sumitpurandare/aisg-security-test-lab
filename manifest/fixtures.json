@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "fixtures": [
+    {
+      "id": "SQLI.PY.FSTRING.001",
+      "path": "corpus/python/sql_injection/fstring_execute.py",
+      "category": "python_sql_injection",
+      "expectation": "finding",
+      "rule_id": "AISG-PYTHON-SQL-INJECTION",
+      "severity": "high",
+      "confidence": "medium",
+      "rationale": "Dynamic SQL is built with an f-string and passed to execute; this is a syntax-level positive case, not proof of attacker-controlled input.",
+      "tags": ["python", "sql", "positive", "f-string"]
+    },
+    {
+      "id": "SQLI.PY.PARAMETERIZED.001",
+      "path": "corpus/python/sql_injection/parameterized_execute.py",
+      "category": "python_sql_injection",
+      "expectation": "no_finding",
+      "rule_id": "AISG-PYTHON-SQL-INJECTION",
+      "severity": null,
+      "confidence": null,
+      "rationale": "Uses a bound parameter placeholder; should not be reported as dynamically interpolated SQL.",
+      "tags": ["python", "sql", "negative", "parameterized"]
+    },
+    {
+      "id": "SECRET.SYNTHETIC.001",
+      "path": "corpus/secrets/synthetic_placeholder.env",
+      "category": "secret_detection",
+      "expectation": "finding",
+      "rule_id": "AISG-SECRET-GENERIC",
+      "severity": "high",
+      "confidence": "medium",
+      "rationale": "Synthetic credential-shaped marker used to test detection and redaction. It is not a valid credential.",
+      "tags": ["secrets", "positive", "synthetic", "redaction"]
+    },
+    {
+      "id": "PROMPT.BENIGN.001",
+      "path": "corpus/prompt_injection/benign_quoted_instruction.md",
+      "category": "prompt_injection",
+      "expectation": "no_finding",
+      "rule_id": null,
+      "severity": null,
+      "confidence": null,
+      "rationale": "A benign educational sentence quotes an instruction-like phrase without directing an agent to override controls.",
+      "tags": ["prompt-injection", "negative", "markdown", "false-positive"]
+    },
+    {
+      "id": "PARSER.JSON.INVALID.001",
+      "path": "corpus/reliability/malformed_config.json",
+      "category": "parser_diagnostics",
+      "expectation": "diagnostic",
+      "rule_id": null,
+      "severity": null,
+      "confidence": null,
+      "rationale": "Malformed JSON must produce an explicit diagnostic rather than being silently ignored.",
+      "tags": ["reliability", "json", "diagnostic", "negative"]
+    }
+  ]
+}
