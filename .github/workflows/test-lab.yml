@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: sumitpurandare/ai-security-gate
+          ref: feature/scanner-reliability-baseline
           path: ai-security-gate
       - uses: actions/setup-python@v5
         with:
