@@ -28,10 +28,10 @@
       "path": "corpus/secrets/synthetic_placeholder.env",
       "category": "secret_detection",
       "expectation": "finding",
-      "rule_id": "AISG-SECRET-GENERIC",
+      "rule_id": "AISG-SECRET-001",
       "severity": "high",
       "confidence": "medium",
-      "rationale": "Synthetic credential-shaped marker used to test detection and redaction. It is not a valid credential.",
+      "rationale": "Synthetic credential-shaped assignment used to test detection and redaction. The marker is not a working credential.",
       "tags": ["secrets", "positive", "synthetic", "redaction"]
     },
     {
@@ -51,6 +51,7 @@
       "category": "parser_diagnostics",
       "expectation": "diagnostic",
       "rule_id": null,
+      "diagnostic_code": "AISG-CONFIG-PARSE-ERROR",
       "severity": null,
       "confidence": null,
       "rationale": "Malformed JSON must produce an explicit diagnostic rather than being silently ignored.",

@@ -17,7 +17,27 @@ This repository is intentionally separate from the AISG product repository. It c
 - `corpus/`: synthetic input fixtures grouped by category.
 - `manifest/`: machine-readable expected outcomes and schema.
 - `docs/`: methodology, contribution guide, and safety rules.
-- `scripts/`: validation and future AISG integration helpers.
+- `scripts/`: manifest validation and benchmark execution.
+
+## Run locally
+
+With AISG installed and available as the `aisg` command:
+
+```bash
+python scripts/validate_manifest.py
+python -m unittest discover -s tests -v
+python scripts/run_benchmark.py --aisg-command aisg
+```
+
+To run directly from an AISG source checkout without installing it:
+
+```bash
+python scripts/run_benchmark.py --aisg-command "python -m aisg" --aisg-repo ../ai-security-gate
+```
+
+The runner scans each fixture independently, checks the expected rule or diagnostic, and writes `results/benchmark-latest.json`. A non-zero result means one or more labelled expectations did not match or the scanner could not be run.
+
+CI checks out the AISG repository, installs it from source, validates the manifest, runs the runner's unit tests, executes the full fixture benchmark, and uploads the JSON report as an artifact.
 
 ## Initial categories
 
@@ -30,7 +50,7 @@ This repository is intentionally separate from the AISG product repository. It c
 
 ## Status
 
-The initial repository scaffold and first benchmark fixtures are being established. No precision/recall claims should be made until a labelled corpus has been reviewed and a repeatable evaluation run has been recorded.
+This is a starter corpus. No precision/recall claims should be made until fixture labels have been reviewed and a repeatable evaluation has been recorded over a broader corpus. Metrics are reported per rule and are not a product-wide accuracy claim.
 
 ## Safety
 

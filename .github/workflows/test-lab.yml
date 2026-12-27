@@ -1,0 +1,38 @@
+name: Security test lab
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: sumitpurandare/ai-security-gate
+          ref: feature/scanner-reliability-baseline
+          path: ai-security-gate
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install AISG from source
+        run: python -m pip install -e ./ai-security-gate
+      - name: Validate fixture manifest and paths
+        run: python scripts/validate_manifest.py
+      - name: Run benchmark runner unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Run AISG security benchmark
+        run: python scripts/run_benchmark.py --aisg-command aisg --aisg-repo ./ai-security-gate
+      - name: Upload benchmark report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aisg-security-benchmark
+          path: results/benchmark-latest.json
+          if-no-files-found: ignore
